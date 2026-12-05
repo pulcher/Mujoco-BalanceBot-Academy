@@ -1,3 +1,14 @@
-# MuJoCo BalanceBot Academy - Stage 1
+# MuJoCo BalanceBot Academy
 
-Weeks 1-4 foundations for MuJoCo, MJCF, sensors, visualization, and PID control.
+A structured, project-based learning program that takes a student from zero MuJoCo experience to training and deploying a reinforcement-learning-powered self-balancing robot.
+
+## Final Objective
+
+- Understand MuJoCo simulation fundamentals
+- Build physics-based robot simulations
+- Design and tune PID controllers
+- Implement LQR control systems
+- Create a digital twin of a physical balancing robot
+- Train reinforcement learning policies using PPO
+- Transfer trained policies to real hardware
+- Operate a self-balancing two-wheel robot
