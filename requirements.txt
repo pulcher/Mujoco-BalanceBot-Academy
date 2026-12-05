@@ -1,0 +1,6 @@
+mujoco
+mujoco-python-viewer
+numpy
+matplotlib
+scipy
+control
