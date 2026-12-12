@@ -1,14 +1,25 @@
 # MuJoCo BalanceBot Academy
 
-A structured, project-based learning program that takes a student from zero MuJoCo experience to training and deploying a reinforcement-learning-powered self-balancing robot.
+A four-week, simulation-only course for building and controlling a
+two-wheeled BalanceBot in MuJoCo. Physical hardware and sim-to-real
+deployment belong in a separate academy.
 
-## Final Objective
+## Course
 
-- Understand MuJoCo simulation fundamentals
-- Build physics-based robot simulations
-- Design and tune PID controllers
-- Implement LQR control systems
-- Create a digital twin of a physical balancing robot
-- Train reinforcement learning policies using PPO
-- Transfer trained policies to real hardware
-- Operate a self-balancing two-wheel robot
+- [Course brief and assessment](docs/curriculum/course_overview.md)
+- [Course guide](COURSE.md)
+- [Roadmap](ROADMAP.md)
+
+## Get started
+
+- [Windows setup](docs/getting_started/setup_windows.md)
+- [Installation verification](docs/getting_started/installation_verification.md)
+- [Foundations models](models/foundations/)
+- [BalanceBot model](models/balance_bot/balance_bot.xml)
+
+## Scope
+
+The final deliverable for this academy is a working simulation with a
+PID-controlled balance behavior, recovery from a small disturbance,
+and plots of tilt and control output. It does not cover robot
+construction, wiring, motor drivers, or hardware deployment.

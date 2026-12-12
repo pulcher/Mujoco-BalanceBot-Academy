@@ -1,392 +1,77 @@
-# MuJoCo BalanceBot Academy
 # Project Status
 
-Last Updated:
+## Project Vision
 
-```text
-YYYY-MM-DD
-```
+Build a self-study academy that takes learners from basic Python and
+algebra to a PID-controlled, two-wheeled BalanceBot simulation in
+MuJoCo.
 
-Current Version:
+The final deliverable is a simulation that balances upright, recovers
+from a small initial tilt or disturbance, and produces plots of tilt
+and control output. Physical hardware and sim-to-real transfer belong
+in a separate academy.
 
-```text
-academy-vX.X
-```
+## Current Course
 
-Current Branch:
+- Planned duration: four weeks, about 16 learner-hours.
+- Planned stages: four.
+- Course brief and stage guides: defined.
+- Substantive lesson content and BalanceBot integration: still to be
+  developed.
 
-```text
-branch-name
-```
+## Stage Progress
 
----
+### Stage 1: MuJoCo Foundations
 
-# Project Vision
+- [x] Define entry requirements, activities, deliverables, and
+  completion criteria.
+- [ ] Verify the learner setup and develop the foundations lessons.
+- [ ] Validate the simple-model exercises.
 
-Create a complete self-study academy that teaches a student to progress from:
+### Stage 2: Build the BalanceBot Model
 
-```text
-MuJoCo Beginner
-      ↓
-Simulation Developer
-      ↓
-Control Systems Engineer
-      ↓
-Digital Twin Builder
-      ↓
-RL Practitioner
-      ↓
-Self-Balancing Robot Developer
-```
+- [x] Define model goals and stage activities.
+- [ ] Implement chassis and wheel geometry, joints, and contacts.
+- [ ] Add and verify actuator and sensor interfaces.
+- [ ] Demonstrate the model in the MuJoCo viewer.
 
-Final Deliverable:
+### Stage 3: Simulate and Observe
 
-A physical two-wheel balancing robot trained in simulation and deployed to real hardware.
+- [x] Define logging and plotting outcomes.
+- [ ] Implement a repeatable simulation loop.
+- [ ] Record and plot robot state, tilt, and control output.
 
----
+### Stage 4: Control and Verify
 
-# Current Repository Status
+- [x] Define the PID-control capstone.
+- [ ] Connect the controller to the MuJoCo simulation.
+- [ ] Tune and evaluate balance and disturbance recovery.
+- [ ] Define numeric recovery tolerance and duration after model
+  parameters are established.
 
-## Overall Health
+## Scope Boundary
 
-Status:
+This repository covers simulation and classical PID control. It does
+not cover robot construction, electronics, motor drivers, or deployment
+to physical hardware. Reinforcement learning is not part of the current
+four-week course plan.
 
-- [ ] Planning
-- [ ] Repository Foundation
-- [ ] Documentation Pack
-- [ ] Stage 1 Development
-- [ ] Stage 2 Development
-- [ ] Stage 3 Development
-- [ ] Stage 4 Development
-- [ ] Stage 5 Development
-- [ ] Stage 6 Development
+## Current Priority
 
-Current Focus:
+Implement and validate the two-wheeled BalanceBot MJCF model in
+`models/balance_bot/`, then connect it to the simulation and controller
+pipeline.
 
-```text
-Describe current development focus.
-```
+Success means the model loads in MuJoCo, exposes the state and actuator
+interfaces needed by the later stages, and has focused tests for its
+structure and behavior.
 
----
+## Known Decisions
 
-# Completed Work
-
-## Infrastructure
-
-- [ ] Repository Created
-- [ ] GitHub Connected
-- [ ] Repository Skeleton Generated
-- [ ] Documentation Framework Created
-- [ ] Verification Scripts Created
-
-Notes:
-
-```text
-Document major decisions.
-```
-
----
-
-## Documentation Pack
-
-Completed:
-
-- [ ] Welcome Guide
-- [ ] Windows Setup Guide
-- [ ] Linux Setup Guide
-- [ ] macOS Setup Guide
-- [ ] VS Code Guide
-- [ ] Environment Management Guide
-- [ ] Installation Verification Guide
-- [ ] Troubleshooting Guide
-
-Notes:
-
-```text
-Document what still needs work.
-```
-
----
-
-## Stage 1 Foundations
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Falling Box Simulation
-- [ ] Rolling Ball Simulation
-- [ ] Pendulum Simulation
-- [ ] Sensor Introduction
-- [ ] PID Controller
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-## Stage 2 Control Theory
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Cart Pole
-- [ ] State Space Introduction
-- [ ] Linearization Lesson
-- [ ] LQR Controller
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-## Stage 3 Digital Twin
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Robot Measurements
-- [ ] Chassis Model
-- [ ] Wheel Model
-- [ ] Sensor Model
-- [ ] Actuator Model
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-## Stage 4 Reinforcement Learning
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Gymnasium Environment
-- [ ] PPO Implementation
-- [ ] Reward Functions
-- [ ] Policy Evaluation
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-## Stage 5 Sim-To-Real
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Domain Randomization
-- [ ] Sensor Noise Models
-- [ ] Policy Export
-- [ ] Hardware Integration
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-## Stage 6 Capstone
-
-Status:
-
-- [ ] Not Started
-- [ ] In Progress
-- [ ] Complete
-
-Deliverables:
-
-- [ ] Self-Balance
-- [ ] Forward Motion
-- [ ] Reverse Motion
-- [ ] Turning
-- [ ] Push Recovery
-- [ ] Slope Recovery
-
-Completion Date:
-
-```text
-YYYY-MM-DD
-```
-
----
-
-# Hardware Information
-
-Controller:
-
-```text
-Unknown
-```
-
-Motors:
-
-```text
-Unknown
-```
-
-IMU:
-
-```text
-Unknown
-```
-
-Wheel Diameter:
-
-```text
-Unknown
-```
-
-Robot Weight:
-
-```text
-Unknown
-```
-
-Battery:
-
-```text
-Unknown
-```
-
-Notes:
-
-```text
-Record actual hardware decisions here.
-```
-
----
-
-# Git Tags
-
-Milestones:
-
-| Tag | Purpose |
-|------|----------|
-| academy-v1-skeleton | Repository Skeleton |
-| docs-v0.1 | Documentation Pack |
-| stage-01-complete | Foundations |
-| stage-02-complete | Control Theory |
-| stage-03-complete | Digital Twin |
-| stage-04-complete | RL |
-| stage-05-complete | Sim-To-Real |
-| academy-v1.0 | Course Completion |
-
----
-
-# Known Issues
-
-## Open
-
-```text
-Issue:
-Description:
-Priority:
-```
-
----
-
-## Resolved
-
-```text
-Date:
-Issue:
-Resolution:
-```
-
----
-
-# Next Recommended Work Item
-
-Current Priority:
-
-```text
-Describe the next highest-value task.
-```
-
-Success Criteria:
-
-```text
-Describe how completion will be measured.
-```
-
-Expected Deliverables:
-
-```text
-List files, docs, code, or assets to be produced.
-```
-
----
-
-# Notes To Future Me
-
-Use this section for:
-
-- Ideas
-- Design decisions
-- Lessons learned
-- Architecture changes
-- Future improvements
-
-```text
-Freeform notes
-```
-
----
-
-# Prompt For Future Copilot Sessions
-
-Copy and paste the following:
-
-```text
-Read docs/project_status.md.
-
-Assume repository structure already exists.
-
-Continue developing the MuJoCo BalanceBot Academy.
-
-Generate substantive content only.
-
-No placeholders.
-
-Focus on the current priority listed in project_status.md.
-```
+- Learners know basic Python and algebra but are new to MuJoCo,
+  robotics, and control systems.
+- This course uses four stages and targets about 16 learner-hours over
+  four weeks.
+- Sim-to-real transfer is planned for a separate academy.
+- Numeric balance/recovery thresholds remain open until the model is
+  implemented and evaluated.
