@@ -27,6 +27,17 @@ Starter references include
 [the pendulum simulation](../../src/simulations/run_pendulum.py) and
 [the plotting example](../../src/visualization/plot_example.py).
 
+## Learning Resources
+
+- [MuJoCo Python bindings](https://mujoco.readthedocs.io/en/stable/python.html)
+  — load models, access simulation state, and step the simulation.
+- [MuJoCo simulation programming](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
+  — understand the simulation loop and `mjModel`/`mjData`.
+- [MuJoCo visualization](https://mujoco.readthedocs.io/en/stable/programming/visualization.html)
+  — viewer and visualization concepts.
+- [Matplotlib pyplot tutorial](https://matplotlib.org/stable/tutorials/pyplot.html)
+  — create and label plots from recorded data.
+
 ## Deliverables
 
 Simulation data and labeled plots showing the robot's tilt and relevant

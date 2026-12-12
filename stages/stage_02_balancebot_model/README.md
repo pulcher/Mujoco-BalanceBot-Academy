@@ -27,6 +27,16 @@ and sensors needed for simulation and control.
 The starter model is
 [models/balance_bot/balance_bot.xml](../../models/balance_bot/balance_bot.xml).
 
+## Learning Resources
+
+- [MuJoCo modeling guide](https://mujoco.readthedocs.io/en/stable/modeling.html)
+  — concepts for building MJCF models.
+- [MJCF XML reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html)
+  — element and attribute details for bodies, joints, geoms, actuators,
+  and sensors.
+- [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
+  — curated robot models to inspect for modeling patterns.
+
 ## Deliverables
 
 A MuJoCo model of a two-wheeled BalanceBot with articulated wheels and

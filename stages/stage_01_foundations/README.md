@@ -29,6 +29,17 @@ Use the [falling box](../../models/foundations/falling_box.xml),
 [rolling ball](../../models/foundations/rolling_ball.xml), and
 [pendulum](../../models/foundations/pendulum.xml) models as examples.
 
+## Learning Resources
+
+- [MuJoCo overview](https://mujoco.readthedocs.io/en/stable/overview.html)
+  — core concepts and simulation capabilities.
+- [MuJoCo Python bindings](https://mujoco.readthedocs.io/en/stable/python.html)
+  — install and use the `mujoco` Python package.
+- [Python tutorial](https://docs.python.org/3/tutorial/)
+  — refresh variables, functions, and basic Python.
+- [Repository installation verification guide](../../docs/getting_started/installation_verification.md)
+  — verify the local MuJoCo environment.
+
 ## Deliverables
 
 A working MuJoCo setup and a modified simple model that runs in the

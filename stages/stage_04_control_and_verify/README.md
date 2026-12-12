@@ -31,6 +31,15 @@ Starter references include
 [the PID controller](../../src/controllers/pid.py) and
 [its current test](../../tests/test_pid.py).
 
+## Learning Resources
+
+- [MuJoCo simulation programming](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
+  — where control inputs are applied during a simulation step.
+- [PID control and derivative on measurement](https://controlguru.com/pid-control-and-derivative-on-measurement/)
+  — PID terms, tuning parameters, and a practical derivative formulation.
+- [Python Control Systems Library tutorial](https://python-control.readthedocs.io/en/latest/examples/python-control_tutorial.html)
+  — supplementary feedback-system and response-analysis examples.
+
 ## Deliverables
 
 A simulated BalanceBot with a PID controller, repeatable test results,
