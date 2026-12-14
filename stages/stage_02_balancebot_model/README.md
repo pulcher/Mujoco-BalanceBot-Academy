@@ -27,6 +27,19 @@ and sensors needed for simulation and control.
 The starter model is
 [models/balance_bot/balance_bot.xml](../../models/balance_bot/balance_bot.xml).
 
+## Sub-stages
+
+The model is built in five guided steps. Each sub-stage has the MJCF
+to enter, documentation references, and a verification check:
+
+| Sub-stage | Activity | Files touched |
+|-----------|----------|---------------|
+| [2.1](substages/01_chassis_and_wheels.md) | Chassis and wheel geometry | `balance_bot.xml` |
+| [2.2](substages/02_joints_and_contact.md) | Wheel hinge joints, contact friction | `balance_bot.xml` |
+| [2.3](substages/03_actuators.md) | Wheel motors via `<include>` | `actuators.xml` |
+| [2.4](substages/04_sensors.md) | Tilt, gyro, and wheel sensors | `sensors.xml` |
+| [2.5](substages/05_assemble_and_verify.md) | Assemble, load, verify | all three |
+
 ## Learning Resources
 
 - [MuJoCo modeling guide](https://mujoco.readthedocs.io/en/stable/modeling.html)

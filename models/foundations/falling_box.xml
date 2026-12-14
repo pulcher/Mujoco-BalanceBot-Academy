@@ -1,1 +1,12 @@
-<mujoco></mujoco>
+<mujoco model="falling_box">
+  <worldbody>
+    <light name="key" pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="0 0 0.1" rgba="0.8 0.8 0.8 1"/>
+
+    <body name="box" pos="0 0 1">
+      <freejoint/>
+      <geom name="box_geom" type="box" size="0.1 0.1 0.1"
+            mass="1" rgba="0.2 0.6 0.9 1"/>
+    </body>
+  </worldbody>
+</mujoco>

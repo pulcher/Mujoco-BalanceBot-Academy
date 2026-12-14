@@ -31,6 +31,15 @@ Starter references include
 [the PID controller](../../src/controllers/pid.py) and
 [its current test](../../tests/test_pid.py).
 
+## Sub-stages
+
+| Sub-stage | Activity | What you produce |
+|-----------|----------|------------------|
+| [4.1](substages/01_connect_controller.md) | Connect the PID controller | controlled sim script |
+| [4.2](substages/02_tune_gains.md) | Tune controller gains | gain sweep + results table |
+| [4.3](substages/03_disturbance_test.md) | Recovery from disturbance | pass/fail test + recovery plot |
+| [4.4](substages/04_results_and_report.md) | Capture plots and explain | final figures + write-up |
+
 ## Learning Resources
 
 - [MuJoCo simulation programming](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
