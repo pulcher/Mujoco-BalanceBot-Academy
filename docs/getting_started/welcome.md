@@ -22,10 +22,11 @@ MuJoCo physics simulator on your computer.
 
 ## Suggested first step
 
-Follow the [Windows setup guide](setup_windows.md) (or your platform
-equivalent), then run:
+Follow the setup guide for your platform
+([Windows](setup_windows.md), [Linux](setup_linux.md),
+[macOS](setup_macos.md)), then run:
 
-```powershell
+```bash
 python scripts/verify_environment.py
 python scripts/academy_doctor.py
 ```

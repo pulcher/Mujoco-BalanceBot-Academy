@@ -4,12 +4,17 @@
 
 Always work inside the project virtual environment:
 
+```bash
+# Linux/macOS, or Windows Git Bash
+source .venv/bin/activate
+```
+
 ```powershell
-# Windows
+# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 
-# Linux/macOS
-source .venv/bin/activate
+# Windows Command Prompt
+.venv\Scripts\activate.bat
 ```
 
 Your prompt should show `(.venv)`. If `mujoco` or `pytest` commands
@@ -17,7 +22,7 @@ fail with "not recognized", the environment is not active.
 
 ## Installing and updating
 
-```powershell
+```bash
 pip install -r requirements.txt   # course dependencies
 pip install pytest                # test runner (not in requirements)
 ```
@@ -27,7 +32,7 @@ install command.
 
 ## Health check
 
-```powershell
+```bash
 python scripts/academy_doctor.py
 ```
 

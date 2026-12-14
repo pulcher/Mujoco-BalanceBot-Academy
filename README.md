@@ -12,7 +12,7 @@ deployment belong in a separate academy.
 
 ## Get started
 
-- [Windows setup](docs/getting_started/setup_windows.md)
+- [Setup guide](SETUP.md) — Windows, Linux, macOS, and VS Code
 - [Installation verification](docs/getting_started/installation_verification.md)
 - [Foundations models](models/foundations/)
 - [BalanceBot model](models/balance_bot/balance_bot.xml)

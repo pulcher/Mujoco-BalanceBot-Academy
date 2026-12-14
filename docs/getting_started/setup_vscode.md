@@ -46,7 +46,7 @@ Add entries for `run_balance_bot.py` once you create it in Stage 3.
 The **Python** extension discovers `tests/` automatically. Open the
 Testing panel and run all tests, or use:
 
-```powershell
+```bash
 python -m pytest tests/ -q
 ```
 

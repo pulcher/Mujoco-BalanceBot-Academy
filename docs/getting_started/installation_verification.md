@@ -7,7 +7,7 @@ environment is ready for the course.
 
 From the repository root with your virtual environment activated:
 
-```powershell
+```bash
 python scripts/verify_environment.py
 python scripts/verify_mujoco_smoke_test.py
 python scripts/academy_doctor.py
@@ -23,13 +23,13 @@ All three should pass before starting Stage 1.
 
 ## Manual checks
 
-```powershell
+```bash
 python -c "import mujoco; print(mujoco.__version__)"
 ```
 
 Should print a version number (4.x recommended).
 
-```powershell
+```bash
 python -c "import mujoco, mujoco.viewer; \
 m = mujoco.MjModel.from_xml_path('models/foundations/falling_box.xml'); \
 d = mujoco.MjData(m); mujoco.viewer.launch_passive(m, d)"
@@ -41,7 +41,7 @@ the window to exit. If no window appears, see
 
 ## Test suite
 
-```powershell
+```bash
 python -m pytest tests/ -q
 ```
 
