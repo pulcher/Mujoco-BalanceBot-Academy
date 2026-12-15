@@ -41,7 +41,9 @@ Start from the falling-box file and change two things:
 
   ```xml
   <keyframe>
-    <key name="roll" qvel="0.5 0 0 0 0 2"/>
+    <key name="roll"
+         qpos="0 0 1.5 1 0 0 0"
+         qvel="0.8 0 -2.5 0 0 4"/>
   </keyframe>
   ```
 
