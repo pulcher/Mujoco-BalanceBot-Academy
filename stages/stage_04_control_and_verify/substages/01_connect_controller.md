@@ -76,6 +76,17 @@ large and a sustained tilt error, `self.i` grows unbounded and the
 command saturates. For now keep `ki` small or zero; Stage 4.2 covers
 why.
 
+## Run from a file (optional)
+
+Prefer a file over writing the loop? The same controller loop is in
+[`examples/01_connect_controller.py`](../examples/01_connect_controller.py).
+From the repo root:
+
+```powershell
+python stages/stage_04_control_and_verify/examples/01_connect_controller.py
+python stages/stage_04_control_and_verify/examples/01_connect_controller.py --kp 10 --kd 2
+```
+
 ## What it should look like
 
 - First attempts will still fall — possibly faster if the sign is

@@ -36,6 +36,17 @@ always resolve in the parent body's local coordinates.
   the shoulder along the upper arm.
 - `qpos` now has two entries: `[shoulder_angle, elbow_angle]`.
 
+## Run from a file (optional)
+
+Prefer a file over copying the snippet? The same example — joint
+listing plus a displaced shoulder angle — is in
+[`examples/04_double_pendulum.py`](../examples/04_double_pendulum.py).
+From the repo root:
+
+```powershell
+python stages/stage_01_foundations/examples/04_double_pendulum.py
+```
+
 ## What it should look like
 
 - Two rods hang vertically, red below green.

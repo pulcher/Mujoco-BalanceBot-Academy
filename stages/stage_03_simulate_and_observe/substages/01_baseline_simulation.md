@@ -78,6 +78,19 @@ print("final tilt (rad):", obs[0])
 
 Run from the repo root so `src` imports resolve.
 
+## Run from a file (optional)
+
+Prefer a file over writing `run_balance_bot.py` from scratch? A
+ready-made version covering all three variants is in
+[`examples/01_baseline_simulation.py`](../examples/01_baseline_simulation.py).
+From the repo root:
+
+```powershell
+python stages/stage_03_simulate_and_observe/examples/01_baseline_simulation.py          # headless
+python stages/stage_03_simulate_and_observe/examples/01_baseline_simulation.py --viewer  # interactive
+python stages/stage_03_simulate_and_observe/examples/01_baseline_simulation.py --env     # env wrapper
+```
+
 ## What it should look like
 
 - Viewer run: bot stands briefly, tips, and crashes — record roughly

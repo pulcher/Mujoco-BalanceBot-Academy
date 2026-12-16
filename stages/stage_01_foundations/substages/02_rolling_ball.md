@@ -28,6 +28,17 @@ Start from the falling-box file and change two things:
 - Everything else — `freejoint`, `pos`, `mass` — works exactly as in
   the falling box.
 
+## Run from a file (optional)
+
+Prefer a file over editing `qvel` by hand? The same example — ball
+dropped with an initial velocity — is in
+[`examples/02_rolling_ball.py`](../examples/02_rolling_ball.py). From
+the repo root:
+
+```powershell
+python stages/stage_01_foundations/examples/02_rolling_ball.py
+```
+
 ## What it should look like
 
 - An orange sphere falls 1 m and bounces/rolls on the floor.
@@ -41,7 +52,9 @@ Start from the falling-box file and change two things:
 
   ```xml
   <keyframe>
-    <key name="roll" qvel="0.5 0 0 0 0 2"/>
+    <key name="roll"
+         qpos="0 0 1.5 1 0 0 0"
+         qvel="0.8 0 -2.5 0 0 4"/>
   </keyframe>
   ```
 

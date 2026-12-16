@@ -64,6 +64,17 @@ fig.savefig("logs/baseline_run.png", dpi=150)
 - Is the fall smooth or does it oscillate first? (smooth = expected;
   oscillation might mean contact jitter — check `friction`/`solref`)
 
+## Run from a file (optional)
+
+Prefer a file over writing the plotting code? The same multi-panel
+example is in
+[`examples/03_plot_results.py`](../examples/03_plot_results.py). From
+the repo root (run 3.2's example first if the log is missing):
+
+```powershell
+python stages/stage_03_simulate_and_observe/examples/03_plot_results.py
+```
+
 ## What it should look like
 
 - `logs/baseline_run.png`: three stacked panels, shared time axis,

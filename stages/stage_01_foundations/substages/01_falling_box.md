@@ -67,6 +67,16 @@ Or use the repo helper:
 python scripts/verify_mujoco_smoke_test.py
 ```
 
+## Run from a file (optional)
+
+Prefer a file over the inline command? The same example is in
+[`examples/01_falling_box.py`](../examples/01_falling_box.py). From
+the repo root:
+
+```powershell
+python stages/stage_01_foundations/examples/01_falling_box.py
+```
+
 ## What it should look like
 
 - The viewer opens with a blue cube hovering 1 m above a gray floor.

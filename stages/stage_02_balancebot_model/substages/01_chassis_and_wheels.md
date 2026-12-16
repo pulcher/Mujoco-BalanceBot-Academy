@@ -79,6 +79,16 @@ Still inside `<body name="chassis">`, after the chassis geom:
 - `fromto="0 -0.025 0 0 0.025 0"` makes the cylinder's axis run along
   Y — the wheel axle. `size="0.05"` is the wheel radius.
 
+## Run from a file (optional)
+
+Prefer a file over the inline command? The same example is in
+[`examples/01_chassis_and_wheels.py`](../examples/01_chassis_and_wheels.py).
+From the repo root:
+
+```powershell
+python stages/stage_02_balancebot_model/examples/01_chassis_and_wheels.py
+```
+
 ## What it should look like
 
 ```powershell

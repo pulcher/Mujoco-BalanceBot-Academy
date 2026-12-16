@@ -72,6 +72,19 @@ with open("logs/baseline.csv", "w", newline="") as f:
 CSV opens in Excel/VS Code for quick eyeballing; `.npy` is better
 for plotting in Stage 3.3.
 
+## Run from a file (optional)
+
+Prefer a file over writing the loop yourself? The same logging
+example is in
+[`examples/02_record_state.py`](../examples/02_record_state.py). From
+the repo root:
+
+```powershell
+python stages/stage_03_simulate_and_observe/examples/02_record_state.py
+```
+
+It writes `logs/balance_bot_baseline.npy` — the file 3.3 plots.
+
 ## What it should look like
 
 - `logs/balance_bot_baseline.npy` exists; shape `(N, 5)` with N ≤

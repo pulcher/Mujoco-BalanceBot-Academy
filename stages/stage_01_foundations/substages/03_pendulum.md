@@ -57,6 +57,16 @@ mujoco.viewer.launch_passive(m, d)
 `qpos[0]` is the hinge joint's angle because it is the model's first
 (and only) joint.
 
+## Run from a file (optional)
+
+Prefer a file over copying the snippet? The same example is in
+[`examples/03_pendulum.py`](../examples/03_pendulum.py). From the
+repo root:
+
+```powershell
+python stages/stage_01_foundations/examples/03_pendulum.py
+```
+
 ## What it should look like
 
 - A green rod pivots at `z = 1` m and hangs straight down at rest.
