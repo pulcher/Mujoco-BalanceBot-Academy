@@ -15,16 +15,14 @@ Estimated time: 45 minutes.
 
 ### 1. The basic loop
 
-`src/simulations/run_pendulum.py` shows the pattern:
+`src/simulations/run_pendulum.py` shows the pattern — `viewer.launch`
+opens the full Simulate GUI, which steps the model itself:
 
 ```python
 import mujoco, mujoco.viewer
-model = mujoco.MjModel.from_xml_path("models/pendulum.xml")
+model = mujoco.MjModel.from_xml_path("models/foundations/pendulum.xml")
 data = mujoco.MjData(model)
-with mujoco.viewer.launch_passive(model, data) as viewer:
-    while viewer.is_running():
-        mujoco.mj_step(model, data)
-        viewer.sync()
+mujoco.viewer.launch(model, data)
 ```
 
 Adapt it for the BalanceBot:
@@ -35,10 +33,7 @@ import mujoco, mujoco.viewer
 model = mujoco.MjModel.from_xml_path("models/balance_bot/balance_bot.xml")
 data = mujoco.MjData(model)
 
-with mujoco.viewer.launch_passive(model, data) as viewer:
-    while viewer.is_running():
-        mujoco.mj_step(model, data)
-        viewer.sync()
+mujoco.viewer.launch(model, data)
 ```
 
 Run it. The bot will fall over within a second or two — with no
