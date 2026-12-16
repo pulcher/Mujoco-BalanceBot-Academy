@@ -74,6 +74,16 @@ print('sensordata:', d.sensordata)"
 `model.sensor_dim`. `framequat` occupies 4 values, `gyro` 3, each
 `jointpos`/`jointvel` 1.
 
+## Run from a file (optional)
+
+Prefer a file over the inline command? The same verification is in
+[`examples/04_sensors.py`](../examples/04_sensors.py). From the repo
+root:
+
+```powershell
+python stages/stage_02_balancebot_model/examples/04_sensors.py
+```
+
 ## What it should look like
 
 - At rest upright: `framequat` ≈ `[1, 0, 0, 0]` (identity), gyro ≈ 0,

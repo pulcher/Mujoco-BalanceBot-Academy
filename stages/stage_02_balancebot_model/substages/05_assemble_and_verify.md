@@ -67,6 +67,19 @@ m = mujoco.MjModel.from_xml_path('models/balance_bot/balance_bot.xml'); \
 d = mujoco.MjData(m); mujoco.viewer.launch_passive(m, d)"
 ```
 
+## Run from a file (optional)
+
+Prefer a file over the inline commands? The same checks are in
+[`examples/05_assemble_and_verify.py`](../examples/05_assemble_and_verify.py).
+From the repo root:
+
+```powershell
+python stages/stage_02_balancebot_model/examples/05_assemble_and_verify.py
+python stages/stage_02_balancebot_model/examples/05_assemble_and_verify.py --viewer
+```
+
+`--viewer` adds the interactive viewer check after the headless ones.
+
 ## What "done" looks like
 
 - Model loads; `nu == 2`, `nsensor >= 5`, `nv == 8`.

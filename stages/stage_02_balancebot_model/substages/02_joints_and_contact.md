@@ -68,6 +68,16 @@ Expected: 7 joints total — 6 from the chassis `freejoint` + 2 wheel
 hinges = actually `njnt` counts joints, so 1 freejoint + 2 hinges =
 3 joints, `nv` = 6 + 2 = 8 DOF.
 
+## Run from a file (optional)
+
+Prefer a file over the inline command? The same verification is in
+[`examples/02_joints_and_contact.py`](../examples/02_joints_and_contact.py).
+From the repo root:
+
+```powershell
+python stages/stage_02_balancebot_model/examples/02_joints_and_contact.py
+```
+
 ## What it should look like
 
 - In the viewer, the wheels still can't spin on their own — there

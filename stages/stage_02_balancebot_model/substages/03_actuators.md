@@ -66,6 +66,17 @@ Expected: `actuators: 2` with `left_wheel_motor` and
 `right_wheel_motor`. `data.ctrl` now has 2 entries — index 0 drives
 the left wheel, index 1 the right.
 
+## Run from a file (optional)
+
+Prefer a file over copying the snippets? The same verify-and-drive
+example is in
+[`examples/03_actuators.py`](../examples/03_actuators.py). From the
+repo root:
+
+```powershell
+python stages/stage_02_balancebot_model/examples/03_actuators.py
+```
+
 ## What it should look like
 
 Still nothing visible — motors only matter when something writes to

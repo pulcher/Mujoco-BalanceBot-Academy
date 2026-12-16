@@ -54,6 +54,18 @@ for kp, ki, kd in CANDIDATES:
 
 This table is evidence of systematic tuning for the final report.
 
+## Run from a file (optional)
+
+Prefer a file over writing the trial loop? The same parameterized
+runner is in
+[`examples/02_tune_gains.py`](../examples/02_tune_gains.py). From the
+repo root:
+
+```powershell
+python stages/stage_04_control_and_verify/examples/02_tune_gains.py 10 0 2       # one trial
+python stages/stage_04_control_and_verify/examples/02_tune_gains.py --sweep       # all candidates
+```
+
 ## What good looks like
 
 - Bot stays upright for many seconds, maybe wobbling.

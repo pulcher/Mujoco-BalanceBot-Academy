@@ -59,6 +59,20 @@ Run it for your tuned gains and at least one neighboring gain set —
 showing the tuned gains recover *better* is stronger evidence than a
 single pass.
 
+## Run from a file (optional)
+
+Prefer a file over writing `run_trial`? The same disturbance test is
+in
+[`examples/03_disturbance_test.py`](../examples/03_disturbance_test.py).
+From the repo root:
+
+```powershell
+python stages/stage_04_control_and_verify/examples/03_disturbance_test.py 10 0.5 2
+```
+
+Pass your tuned `kp ki kd` as arguments; it reports whether the bot
+recovered from the initial tilt.
+
 ## What it should look like
 
 - Tilt plot shows a bump/disturbance signature then decay back to
