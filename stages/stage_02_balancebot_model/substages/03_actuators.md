@@ -24,9 +24,9 @@ an empty `<mujoco>` document; replace its contents with:
 <mujoco>
   <actuator>
     <motor name="left_wheel_motor" joint="left_wheel"
-           gear="20" ctrlrange="-10 10"/>
+           gear="20" ctrlrange="-0.01 0.01"/>
     <motor name="right_wheel_motor" joint="right_wheel"
-           gear="20" ctrlrange="-10 10"/>
+           gear="20" ctrlrange="-0.01 0.01"/>
   </actuator>
 </mujoco>
 ```
@@ -47,7 +47,8 @@ The include path is relative to `balance_bot.xml`.
   `gear * ctrl`. Think of it as "motor torque per unit command";
   higher gear = stronger but the same `ctrl` spins the wheel faster.
   Start at 10–30 and tune later.
-- `ctrlrange="-10 10"` — clamps `data.ctrl` inputs to ±10. Without
+- `ctrlrange="-0.01 0.01"` — clamps `data.ctrl` inputs to ±0.01. With
+  `gear="20"`, this requests up to ±0.2 N·m at each wheel. Without
   it, controllers can command absurd torques.
 - `forcerange` (optional) — clamps the actual force applied, useful
   for modeling torque-limited motors. Add e.g.
@@ -86,11 +87,8 @@ Still nothing visible — motors only matter when something writes to
 import mujoco, mujoco.viewer
 m = mujoco.MjModel.from_xml_path("models/balance_bot/balance_bot.xml")
 d = mujoco.MjData(m)
-with mujoco.viewer.launch_passive(m, d) as v:
-    while v.is_running():
-        d.ctrl[:] = [5.0, 5.0]   # both wheels same command
-        mujoco.mj_step(m, d)
-        v.sync()
+d.ctrl[:] = [0.01, 0.01]   # both wheels same command
+mujoco.viewer.launch(m, d)
 ```
 
 The bot should drive forward (or pirouette, depending on geometry) —
@@ -99,9 +97,9 @@ fine, this is open-loop.
 
 ## Try it
 
-- `d.ctrl[:] = [5.0, -5.0]` — wheels counter-rotate: the bot spins in
+- `d.ctrl[:] = [0.01, -0.01]` — wheels counter-rotate: the bot spins in
   place.
-- Remove `ctrlrange` and command `ctrl = 1000` — watch instability.
+- Try a smaller command such as `[0.001, 0.001]` and compare the motion.
 
 ## Documentation references
 

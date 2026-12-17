@@ -1,1 +1,8 @@
-<mujoco></mujoco>
+<mujoco>
+  <actuator>
+    <motor name="left_wheel_motor" joint="left_wheel"
+           gear="20" ctrlrange="-0.010 0.010"/>
+    <motor name="right_wheel_motor" joint="right_wheel"
+           gear="20" ctrlrange="-0.010 0.010"/>
+  </actuator>
+</mujoco>

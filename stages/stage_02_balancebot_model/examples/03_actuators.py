@@ -4,7 +4,7 @@ File-based version of the inline examples in
 stages/stage_02_balancebot_model/substages/03_actuators.md — prints
 the actuator list, then runs the viewer with both wheels commanded.
 Uses `mujoco.viewer.launch`, the full Simulate GUI — pause, run,
-and reset all work. Try `data.ctrl[:] = [5.0, -5.0]` for a spin.
+and reset all work. Try `data.ctrl[:] = [0.01, -0.01]` for a spin.
 
 Run from anywhere::
 
@@ -28,7 +28,7 @@ print([mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i)
        for i in range(model.nu)])
 
 data = mujoco.MjData(model)
-data.ctrl[:] = [5.0, 5.0]  # both wheels same command
+data.ctrl[:] = [0.01, 0.01]  # both wheels same command
 mujoco.mj_forward(model, data)
 
 mujoco.viewer.launch(model, data)
