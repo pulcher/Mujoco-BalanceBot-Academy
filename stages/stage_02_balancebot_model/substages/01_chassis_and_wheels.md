@@ -30,10 +30,17 @@ Before writing XML, decide and note:
 
 ```xml
 <mujoco model="balance_bot">
+  <asset>
+    <texture name="floor_grid" type="2d" builtin="checker"
+             rgb1="0.88 0.90 0.92" rgb2="0.72 0.76 0.80"
+             width="512" height="512"/>
+    <material name="floor_grid" texture="floor_grid"
+              texrepeat="2 2" texuniform="true"/>
+  </asset>
   <worldbody>
     <light name="key" pos="0 0 3" dir="0 0 -1"/>
     <geom name="floor" type="plane" size="0 0 0.1"
-          rgba="0.8 0.8 0.8 1"/>
+          material="floor_grid"/>
 
     <body name="chassis" pos="0 0 0.13">
       <freejoint/>
@@ -42,6 +49,8 @@ Before writing XML, decide and note:
             rgba="0.2 0.6 0.9 1"/>
 ```
 
+- The subtle checker texture on the floor provides a visual reference
+  for motion; it does not change contact or friction.
 - `pos="0 0 0.13"` puts the chassis center 13 cm up — high enough
   that the wheels (added next) reach the floor.
 - `<freejoint/>` gives the chassis all 6 DOF. This is a deliberate

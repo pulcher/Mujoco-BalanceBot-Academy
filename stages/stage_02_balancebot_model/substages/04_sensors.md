@@ -74,9 +74,36 @@ print('sensordata:', d.sensordata)"
 `model.sensor_dim`. `framequat` occupies 4 values, `gyro` 3, each
 `jointpos`/`jointvel` 1.
 
-## Run from a file (optional)
+### Interpreting the readings
 
-Prefer a file over the inline command? The same verification is in
+The F4 plot shows raw sensor components; it is not a single balance
+score, and the quaternion values are not angles in degrees:
+
+| Sensor | Values and units | What to look for |
+|---|---|---|
+| `chassis_quat` | `[w, x, y, z]`, unitless | Chassis orientation. Upright is near `[1, 0, 0, 0]`; the example also prints estimated pitch about Y in degrees. |
+| `chassis_gyro` | `[x, y, z]`, rad/s | Chassis rotation rate. The Y component is the pitch rate for this model. |
+| `left_wheel_pos`, `right_wheel_pos` | radians | Wheel rotation angle. |
+| `left_wheel_vel`, `right_wheel_vel` | rad/s | Wheel rotation speed. |
+| `accel` (if added) | `[x, y, z]`, m/s² | Proper acceleration at the IMU site; when upright and still, Z is about +9.81 m/s². |
+
+As the chassis tips, its quaternion changes and the Y gyro value shows
+how quickly it is pitching. The file-based example advances the model
+100 steps (0.2 seconds) before printing labeled readings, so floor
+contact is established and the optional accelerometer has a meaningful
+baseline. The F4 plot shows the signals changing as the simulation runs.
+
+The inline command above is a one-shot check: it prints the initial
+sensor values and exits. To open the full MuJoCo Simulate window and
+watch sensor values update during the simulation, run the file-based
+example below. In the viewer, press **F4** to show the live sensor
+plot.
+
+## Run from a file
+
+The example prints sensor names, dimensions, and labeled readings after
+initial contact settles, then opens the viewer. Close the window to end
+the script. The same verification is in
 [`examples/04_sensors.py`](../examples/04_sensors.py). From the repo
 root:
 
@@ -86,6 +113,8 @@ python stages/stage_02_balancebot_model/examples/04_sensors.py
 
 ## What it should look like
 
+- The MuJoCo Simulate window opens with the BalanceBot.
+- Press **F4** to display the live sensor plot.
 - At rest upright: `framequat` ≈ `[1, 0, 0, 0]` (identity), gyro ≈ 0,
   wheel sensors ≈ 0.
 - Tip the chassis (set `d.qpos` for the freejoint) and re-run

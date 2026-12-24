@@ -1,1 +1,12 @@
-<mujoco></mujoco>
+<mujoco>
+  <sensor>
+    <framequat name="chassis_quat" objtype="body"
+               objname="chassis"/>
+    <gyro name="chassis_gyro" site="imu_site"/>
+    <jointpos name="left_wheel_pos" joint="left_wheel"/>
+    <jointpos name="right_wheel_pos" joint="right_wheel"/>
+    <jointvel name="left_wheel_vel" joint="left_wheel"/>
+    <jointvel name="right_wheel_vel" joint="right_wheel"/>
+    <accelerometer name="accel" site="imu_site"/>
+  </sensor>
+</mujoco>
