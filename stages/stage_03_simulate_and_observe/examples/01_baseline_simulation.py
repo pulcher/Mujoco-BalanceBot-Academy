@@ -23,12 +23,12 @@ MODEL_PATH = ROOT / "models" / "balance_bot" / "balance_bot.xml"
 
 
 def run_viewer():
-    import mujoco
     import mujoco.viewer
+    from src.simulations.balance_bot_env import BalanceBotEnv
 
-    model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
-    data = mujoco.MjData(model)
-    mujoco.viewer.launch(model, data)
+    env = BalanceBotEnv(MODEL_PATH)
+    env.reset(tilt=0.1)
+    mujoco.viewer.launch(env.model, env.data)
 
 
 def run_headless():
@@ -46,12 +46,15 @@ def run_env():
     from src.simulations.balance_bot_env import BalanceBotEnv
 
     env = BalanceBotEnv()
-    obs = env.reset()
-    for _ in range(500):
+    obs = env.reset(tilt=0.1)
+    done = False
+    for steps in range(1, STEPS + 1):
         obs, done, _ = env.step([0.0, 0.0])
         if done:
             break
-    print("final tilt (rad):", obs[0])
+    elapsed = steps * env.model.opt.timestep
+    print(f"done: {done} after {steps} steps ({elapsed:.2f} s simulated)")
+    print(f"final tilt: {obs[0]:.3f} rad")
 
 
 def main():

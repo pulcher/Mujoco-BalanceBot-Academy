@@ -59,3 +59,18 @@ def test_tilt_starts_near_zero_when_upright():
     env = BalanceBotEnv(MODEL_PATH)
     env.reset()
     assert abs(env.tilt) < 1e-6
+
+
+@requires_complete_model
+def test_initial_tilt_causes_episode_to_end_at_fall_threshold():
+    env = BalanceBotEnv(MODEL_PATH)
+    obs = env.reset(tilt=0.1)
+    assert obs[0] == pytest.approx(0.1)
+
+    for _ in range(1000):
+        obs, done, _ = env.step([0.0, 0.0])
+        if done:
+            break
+
+    assert done
+    assert abs(obs[0]) > np.deg2rad(30)

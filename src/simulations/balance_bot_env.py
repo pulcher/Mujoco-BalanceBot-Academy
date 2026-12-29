@@ -77,11 +77,14 @@ class BalanceBotEnv:
         """Reset to upright, optionally with an initial pitch tilt."""
         mujoco.mj_resetData(self.model, self.data)
         if tilt != 0.0:
-            # Rotate chassis about y by `tilt` radians.
-            q = np.zeros(4)
-            q[0] = np.cos(tilt / 2.0)
-            q[2] = np.sin(tilt / 2.0)
-            self.data.xquat[self.chassis_id] = q
+            joint_id = int(self.model.body_jntadr[self.chassis_id])
+            if (self.model.body_jntnum[self.chassis_id] == 0
+                    or self.model.jnt_type[joint_id] != mujoco.mjtJoint.mjJNT_FREE):
+                raise ValueError("Chassis must have a free joint to reset with tilt")
+            qpos_adr = int(self.model.jnt_qposadr[joint_id])
+            self.data.qpos[qpos_adr + 3:qpos_adr + 7] = [
+                np.cos(tilt / 2.0), 0.0, np.sin(tilt / 2.0), 0.0
+            ]
             mujoco.mj_forward(self.model, self.data)
         return self.observation.copy()
 
@@ -89,7 +92,7 @@ class BalanceBotEnv:
         """Apply wheel motor commands [left, right] and advance one step.
 
         Returns (observation, done, info). `done` is True when the
-        chassis has fallen past 60 degrees or left the floor bounds.
+        chassis has fallen past 30 degrees or left the floor bounds.
         """
         action = np.asarray(action, dtype=float)
         if action.shape != (self.n_wheels,):
@@ -98,5 +101,5 @@ class BalanceBotEnv:
         mujoco.mj_step(self.model, self.data)
 
         pos = self.data.xpos[self.chassis_id]
-        done = abs(self.tilt) > np.deg2rad(60) or abs(pos[0]) > 5.0
+        done = abs(self.tilt) > np.deg2rad(30) or abs(pos[0]) > 5.0
         return self.observation.copy(), done, {}

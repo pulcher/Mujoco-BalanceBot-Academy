@@ -28,17 +28,24 @@ mujoco.viewer.launch(model, data)
 Adapt it for the BalanceBot:
 
 ```python
+import math
 import mujoco, mujoco.viewer
 
 model = mujoco.MjModel.from_xml_path("models/balance_bot/balance_bot.xml")
 data = mujoco.MjData(model)
 
+# Free-joint quaternion [w, x, y, z]: start 0.1 rad pitched about Y.
+data.qpos[3:7] = [math.cos(0.05), 0.0, math.sin(0.05), 0.0]
+mujoco.mj_forward(model, data)
 mujoco.viewer.launch(model, data)
 ```
 
-Run it. The bot will fall over within a second or two — with no
-controller and `ctrl = 0`, gravity wins immediately. **That is the
-correct baseline**: this run documents open-loop behavior.
+This model starts perfectly upright and symmetric, so a zero-control
+run can remain upright due to the idealized setup. To make the fall
+repeatable, give it a small initial pitch (0.1 rad) before launching.
+The ready-made `--viewer` example does this. With no controller and
+`ctrl = 0`, the bot then tips and settles against the floor — the
+baseline documents open-loop behavior.
 
 ### 2. Headless variant
 
@@ -46,7 +53,7 @@ For logging and tests you don't want a viewer window. Step a fixed
 number of iterations instead:
 
 ```python
-STEPS = 1000  # 10 s at the default 2 ms timestep
+STEPS = 1000  # 2 s at the default 2 ms timestep
 data = mujoco.MjData(model)
 for _ in range(STEPS):
     mujoco.mj_step(model, data)
@@ -63,12 +70,12 @@ steps = 2 seconds of simulated time.
 from src.simulations.balance_bot_env import BalanceBotEnv
 
 env = BalanceBotEnv()
-obs = env.reset()
-for _ in range(500):
+obs = env.reset(tilt=0.1)
+for _ in range(1000):
     obs, done, _ = env.step([0.0, 0.0])
     if done:
         break
-print("final tilt (rad):", obs[0])
+print("done:", done, "final tilt (rad):", obs[0])
 ```
 
 Run from the repo root so `src` imports resolve.
@@ -88,16 +95,18 @@ python stages/stage_03_simulate_and_observe/examples/01_baseline_simulation.py -
 
 ## What it should look like
 
-- Viewer run: bot stands briefly, tips, and crashes — record roughly
-  how long it stayed up.
-- Headless run: completes 1000 steps; `obs[0]` (tilt) grows past
-  ~1 rad before `done` triggers.
+- Viewer run (`--viewer`): starts with a small pitch and tips over.
+- Headless run: completes 1000 steps, which is 2 s at the default
+  timestep. This basic run only checks stepping; it does not calculate
+  `obs` or `done`.
+- Env run (`--env`): starts at 0.1 rad pitch; `obs[0]` grows past the
+  30-degree (`~0.52` rad) fall threshold and `done` becomes `True`.
 
 ## Try it
 
-- Change `STEPS` and time how long the bot survives — this number is
+- Change the initial tilt or `STEPS` and record the fall time — this is
   your "before control" baseline for the Stage 4 report.
-- Apply a constant wheel command (`env.step([2.0, 2.0])`) and watch
+- Apply a constant wheel command (`env.step([0.01, 0.01])`) and watch
   the bot drive then fall — open-loop actuation without balance.
 
 ## Documentation references
